@@ -1,0 +1,106 @@
+=====================================================
+ Frequency Analysis of Human Speech - Vowel Analysis 
+=====================================================
+
+PART (a): input signals
+  /a/ : original fs = 48000 Hz -> analysed at 16000 Hz, 1.79 s, source: recordings/a.m4a
+  /e/ : original fs = 48000 Hz -> analysed at 16000 Hz, 1.56 s, source: recordings/e.m4a
+  /i/ : original fs = 48000 Hz -> analysed at 16000 Hz, 1.19 s, source: recordings/i.m4a
+  /o/ : original fs = 48000 Hz -> analysed at 16000 Hz, 1.49 s, source: recordings/o.m4a
+  /u/ : original fs = 48000 Hz -> analysed at 16000 Hz, 1.15 s, source: recordings/u.m4a
+
+PART (b): frame = 30 ms = 480 samples, Hamming window, 4096-point DFT
+          true resolution fs/N = 33.33 Hz, bin spacing fs/Nfft = 3.906 Hz
+
+PART (c): prominent spectral peaks (0 - 4000 Hz)
+  /a/ : peaks at    90   180   359   449   543   629   719   910 Hz
+  /e/ : peaks at    94   191   285   375   473   570   660  2090 Hz
+  /i/ : peaks at    90   180   273   355   453   539   637  2168 Hz
+  /o/ : peaks at    94   191   289   387   473   574   855   953 Hz
+  /u/ : peaks at   102   203   301   398   496   598   809   906 Hz
+
+PART (d): formant summary (30 ms frame)
+  Vowel   F0(Hz)   F1(Hz)   F2(Hz)   F3(Hz)   F2-F1(Hz)
+   /a/       90      546      914     2236        368
+   /e/       95      415     2009     2685       1593
+   /i/       91      349     2143     2607       1794
+   /o/       96      375      880     2177        506
+   /u/      101      381      848     2094        467
+  Highest F1 (most open)  : /a/
+  Highest F2 (most front) : /i/
+  Lowest  F2 (most back)  : /u/
+
+PART (e): frame duration vs spectral resolution
+  T(ms)     N   fs/N(Hz)   main lobe 4fs/N(Hz)   correct IDs
+     5     80     200.0            800.0           3 / 5
+    10    160     100.0            400.0           3 / 5
+    20    320      50.0            200.0           4 / 5
+    40    640      25.0            100.0           5 / 5
+    80   1280      12.5             50.0           5 / 5
+
+  Peaks resolved below 1 kHz (harmonics):
+  Vowel      5 ms     10 ms     20 ms     40 ms     80 ms
+   /a/          2         3         6        11        11
+   /e/          1         3         8         8         9
+   /i/          2         4         7         7         7
+   /o/          3         3         9        10        11
+   /u/          2         4         6        10        10
+
+  F1/F2 (Hz) and identified vowel at each frame length:
+   /a/ :   5ms  535/ 946->a  10ms  527/ 930->a  20ms  540/ 915->a  40ms  549/ 915->a  80ms  551/ 916->a
+   /e/ :   5ms  467/2129->e  10ms  422/2065->e  20ms  423/2034->e  40ms  421/2001->e  80ms  424/1986->e
+   /i/ :   5ms  648/2196->e  10ms  527/2160->e  20ms  392/2150->e  40ms  343/2138->i  80ms  335/2124->i
+   /o/ :   5ms  416/ 916->o  10ms  365/ 886->o  20ms  370/ 880->o  40ms  374/ 880->o  80ms  373/ 883->o
+   /u/ :   5ms  522/ 871->a  10ms  466/ 852->a  20ms  393/ 846->u  40ms  379/ 849->u  80ms  381/ 860->u
+
+==================  VALUES FOR MANUAL CHECK  ==================
+fs = 16000 Hz, Ts = 0.0625 ms
+Frame: T = 30 ms -> N = fs*T = 480 samples
+Resolution fs/N = 33.3333 Hz, bin spacing fs/Nfft = 3.9062 Hz
+Hamming: w[0] = 0.0800, w[120] = 0.5415, w[239] = 1.0000
+
+4-point DFT check on xw[240..243] of /a/:
+  x[n] = [ 0.3193 0.4101 0.5016 0.5614]
+   k      my_dft X[k]              fft X[k]               |X[k]|
+   0     1.7924  +0.0000j      1.7924  +0.0000j      1.7924
+   1    -0.1823  +0.1513j     -0.1823  +0.1513j      0.2369
+   2    -0.1506  -0.0000j     -0.1506  +0.0000j      0.1506
+   3    -0.1823  -0.1513j     -0.1823  -0.1513j      0.2369
+  max |my_dft - fft| = 1.98e+00
+  max |my_dft - fft| = 1.98e+00
+  max |my_dft - fft| = 1.94e+00
+  max |my_dft - fft| = 1.98e+00
+
+Strongest DFT peak of /a/: index 140 -> k = 139 -> f = k*fs/Nfft = 542.97 Hz
+F0 = fs/L: lag L = 177 samples -> F0 = 90.40 Hz
+Harmonics resolved when T >= 2/F0 = 22.1 ms
+F1 root of A(z): z = 0.9659 +0.2104j, |z| = 0.9885, angle = 0.2145 rad
+   F1 = angle*fs/(2*pi) = 546.3 Hz, bandwidth = -(fs/pi)*ln|z| = 58.7 Hz
+================================================================
+
+######################  FINAL OUTPUT  ######################
+Sampling: analysed at 16000 Hz | main frame 30 ms (N = 480) | 4096-point DFT
+
+  Vowel   F0(Hz)   F1(Hz)   F2(Hz)   F3(Hz)
+   /a/       90      546      914     2236
+   /e/       95      415     2009     2685
+   /i/       91      349     2143     2607
+   /o/       96      375      880     2177
+   /u/      101      381      848     2094
+
+  Expected pattern vs measured:
+   [OK   ] highest F1 is /a/        (measured: /a/)
+   [OK   ] highest F2 is /i/ or /e/ (measured: /i/)
+   [OK   ] lowest F2 is /u/ or /o/  (measured: /u/)
+
+  Frame length study (identification against the 40 ms reference):
+     5 ms : resolution 200.0 Hz, 3 / 5 vowels identified
+    10 ms : resolution 100.0 Hz, 3 / 5 vowels identified
+    20 ms : resolution  50.0 Hz, 4 / 5 vowels identified
+    40 ms : resolution  25.0 Hz, 5 / 5 vowels identified
+    80 ms : resolution  12.5 Hz, 5 / 5 vowels identified
+  Shortest frame that identified all five vowels: 40 ms
+
+  Saved in "results": fig1 to fig6 (.png), vowel_formants.csv,
+  frame_duration_study.csv and command_window_output.txt
+############################################################

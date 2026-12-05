@@ -1,0 +1,26 @@
+######################  FINAL OUTPUT  ######################
+Sampling: analysed at 16000 Hz | main frame 30 ms (N = 480) | 4096-point DFT
+
+  Vowel   F0(Hz)   F1(Hz)   F2(Hz)   F3(Hz)
+   /a/       90      546      914     2236
+   /e/       95      415     2009     2685
+   /i/       91      349     2143     2607
+   /o/       96      375      880     2177
+   /u/      101      381      848     2094
+
+  Expected pattern vs measured:
+   [OK   ] highest F1 is /a/        (measured: /a/)
+   [OK   ] highest F2 is /i/ or /e/ (measured: /i/)
+   [OK   ] lowest F2 is /u/ or /o/  (measured: /u/)
+
+  Frame length study (identification against the 40 ms reference):
+     5 ms : resolution 200.0 Hz, 3 / 5 vowels identified
+    10 ms : resolution 100.0 Hz, 3 / 5 vowels identified
+    20 ms : resolution  50.0 Hz, 4 / 5 vowels identified
+    40 ms : resolution  25.0 Hz, 5 / 5 vowels identified
+    80 ms : resolution  12.5 Hz, 5 / 5 vowels identified
+  Shortest frame that identified all five vowels: 40 ms
+
+  Saved in "results": fig0 to fig6 (.png), vowel_formants.csv,
+  frame_duration_study.csv and one text log for each part
+############################################################

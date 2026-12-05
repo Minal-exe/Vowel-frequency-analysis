@@ -1,0 +1,34 @@
+=====================================================
+ PART (b): frame selection and DFT
+=====================================================
+Frame = 30 ms = 480 samples, Hamming window, 4096-point DFT
+True resolution fs/N = 33.33 Hz, bin spacing fs/Nfft = 3.906 Hz
+
+  Vowel   frame starts at sample   F0 (Hz)
+   /a/         11841               90.4
+   /e/          7281               94.7
+   /i/          5841               90.9
+   /o/          4161               95.8
+   /u/          5521              100.6
+
+==================  VALUES FOR MANUAL CHECK  ==================
+fs = 16000 Hz, Ts = 0.0625 ms
+Frame: T = 30 ms -> N = fs*T = 480 samples
+Resolution fs/N = 33.3333 Hz, bin spacing fs/Nfft = 3.9062 Hz
+Hamming: w[0] = 0.0800, w[120] = 0.5415, w[239] = 1.0000
+
+4-point DFT check on xw[240..243] of /a/:
+  x[n] = [ 0.3193 0.4101 0.5016 0.5614]
+   k      my_dft X[k]              fft X[k]               |X[k]|
+   0     1.7924  +0.0000j      1.7924  +0.0000j      1.7924
+   1    -0.1823  +0.1513j     -0.1823  +0.1513j      0.2369
+   2    -0.1506  -0.0000j     -0.1506  +0.0000j      0.1506
+   3    -0.1823  -0.1513j     -0.1823  -0.1513j      0.2369
+  max |my_dft - fft| = 3.00e-16
+
+Strongest DFT peak of /a/: index 140 -> k = 139 -> f = k*fs/Nfft = 542.97 Hz
+F0 = fs/L: lag L = 177 samples -> F0 = 90.40 Hz
+Harmonics resolved when T >= 2/F0 = 22.1 ms
+================================================================
+
+Saved frames and DFTs to results/vowel_data.mat

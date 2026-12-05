@@ -1,0 +1,10 @@
+=====================================================
+ PART (a): input signals
+=====================================================
+  /a/ : original fs = 48000 Hz -> analysed at 16000 Hz, 1.79 s, source: recordings/a.m4a
+  /e/ : original fs = 48000 Hz -> analysed at 16000 Hz, 1.56 s, source: recordings/e.m4a
+  /i/ : original fs = 48000 Hz -> analysed at 16000 Hz, 1.19 s, source: recordings/i.m4a
+  /o/ : original fs = 48000 Hz -> analysed at 16000 Hz, 1.49 s, source: recordings/o.m4a
+  /u/ : original fs = 48000 Hz -> analysed at 16000 Hz, 1.15 s, source: recordings/u.m4a
+
+Saved results/vowel_data.mat
